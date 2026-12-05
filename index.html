@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой вишлист на день рождения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --card: #faf8f4;
+      --text: #2c3228;
+      --muted: #6b7368;
+      --accent: #5c6b5a;
+      --accent-soft: #8a9a86;
+      --fog: #d8ddd4;
+      --deep: #3a4338;
+      --shadow: 0 12px 40px -16px rgba(40, 50, 35, 0.18);
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/hero-forest.jpg') center/cover no-repeat;
+      transform: scale(1.05);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(30, 38, 28, 0.45) 0%,
+        rgba(30, 38, 28, 0.55) 50%,
+        rgba(30, 38, 28, 0.75) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px 24px 50px;
+      max-width: 640px;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.95);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      opacity: 0.9;
+      max-width: 420px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .stat strong { font-weight: 500; }
+
+    /* CONTROLS */
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 10px;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px 13px 44px;
+      border: 1.5px solid var(--fog);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(90, 110, 85, 0.12);
+    }
+
+    .search-box::before {
+      content: '⌕';
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1.5px solid transparent;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(40,50,35,0.05);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-soft);
+      color: var(--deep);
+    }
+
+    .filter-btn.active {
+      background: var(--deep);
+      color: white;
+      border-color: var(--deep);
+    }
+
+    /* CATALOG */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 0 80px;
+    }
+
+    .category {
+      margin-bottom: 42px;
+      padding: 0 20px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .category-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Horizontal scroll row */
+    .row {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 8px 4px 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--fog) transparent;
+    }
+
+    .row::-webkit-scrollbar {
+      height: 6px;
+    }
+    .row::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .row::-webkit-scrollbar-thumb {
+      background: var(--fog);
+      border-radius: 10px;
+    }
+
+    .card {
+      flex: 0 0 260px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px -14px rgba(40, 50, 35, 0.22);
+    }
+
+    .card.reserved { opacity: 0.7; }
+
+    .card.reserved::after {
+      content: 'Зарезервировано ✓';
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 20px;
+      z-index: 5;
+    }
+
+    .card-image {
+      height: 200px;
+      background: #eae7e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 14px;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.04);
+    }
+
+    .card-image .emoji-fallback {
+      font-size: 3.6rem;
+    }
+
+    .priority {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      z-index: 4;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .priority.high {
+      background: rgba(92, 107, 90, 0.9);
+      color: white;
+    }
+
+    .card-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-soft);
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+      font-weight: 300;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--deep);
+      color: white;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      font-family: inherit;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+    }
+
+    .btn-reserve {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--fog);
+    }
+
+    .btn-reserve:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(92, 107, 90, 0.06);
+    }
+
+    .btn-reserve.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .category.hidden { display: none; }
+    .card.hidden { display: none; }
+
+    /* WISHES */
+    .wish-note {
+      background: white;
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+      border: 1px solid rgba(90, 110, 85, 0.08);
+    }
+
+    .wish-note h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .wish-note p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .wish-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .wish-icon {
+      background: rgba(92, 107, 90, 0.08);
+      color: var(--deep);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 300;
+      border-top: 1px solid rgba(90, 110, 85, 0.08);
+    }
+
+    @media (max-width: 600px) {
+      .hero { min-height: 360px; }
+      .hero-content { padding: 48px 20px 40px; }
+      .card { flex: 0 0 240px; }
+      .card-image { height: 180px; }
+      .category-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="badge">день рождения</div>
+      <h1>Мой вишлист</h1>
+      <p>Выбирай то, что откликается. Можно зарезервировать подарок, чтобы никто не купил одно и то же</p>
+      <div class="stats">
+        <div class="stat">Всего: <strong id="total-count">0</strong></div>
+        <div class="stat">Зарезервировано: <strong id="reserved-count">0</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Поиск по названию...">
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="top">Очень хочу</button>
+      <button class="filter-btn" data-filter="tech">Техника</button>
+      <button class="filter-btn" data-filter="clothes">Одежда</button>
+      <button class="filter-btn" data-filter="books">Космос</button>
+      <button class="filter-btn" data-filter="beauty">Красота</button>
+      <button class="filter-btn" data-filter="other">Другое</button>
+      <button class="filter-btn" data-filter="wishes">Пожелания</button>
+    </div>
+  </div>
+
+  <main class="catalog">
+    <!-- ОЧЕНЬ ХОЧУ -->
+    <section class="category" data-category="top">
+      <div class="category-header">
+        <h2 class="category-title">Очень хочу</h2>
+        <span class="scroll-hint">свайп →</span>
+      </div>
+      <div class="row">
+        <article class="card" data-category="top" data-id="iphone17-top" data-name="iPhone 17">
+          <div class="card-image">
+            <span class="priority high">Очень хочу</span>
+            <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg" alt="iPhone 17" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPhone</div>
+            <h3 class="card-title">iPhone 17</h3>
+            <p class="card-desc">Базовая модель нового поколения</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/iphone/iphone_17/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="iphone17-top">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="top" data-id="ipad11-top" data-name="iPad 11 2025 Розовый">
+          <div class="card-image">
+            <span class="priority high">Очень хочу</span>
+            <img src="images/ipad-pink.jpg" alt="iPad 11 Pink" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📲</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPad</div>
+            <h3 class="card-title">iPad 11 (2025) Розовый</h3>
+            <p class="card-desc">Wi-Fi, 128 ГБ</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/ipad/ipad_11_2025/ipad_11_2025_wi-fi_128gb_rozovyi_md4e4/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="ipad11-top">Резерв</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ТЕХНИКА -->
+    <section class="category" data-category="tech">
+      <div class="category-header">
+        <h2 class="category-title">Техника</h2>
+        <span class="scroll-hint">свайп →</span>
+      </div>
+      <div class="row">
+        <article class="card" data-category="tech" data-id="iphone16" data-name="iPhone 16 128GB Белый">
+          <div class="card-image">
+            <img src="https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-16-1.jpg" alt="iPhone 16" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPhone</div>
+            <h3 class="card-title">iPhone 16 128GB Белый</h3>
+            <p class="card-desc">Классический белый</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/iphone/iphone_16/iphone_16_128gb_belyi_1sim/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="iphone16">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech" data-id="iphone-air" data-name="iPhone Air">
+          <div class="card-image">
+            <img src="images/iphone-air.jpg" alt="iPhone Air" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPhone</div>
+            <h3 class="card-title">iPhone Air</h3>
+            <p class="card-desc">Ультратонкая новинка</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/iphone/iphone_air/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="iphone-air">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech" data-id="iphone17" data-name="iPhone 17">
+          <div class="card-image">
+            <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg" alt="iPhone 17" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPhone</div>
+            <h3 class="card-title">iPhone 17</h3>
+            <p class="card-desc">Новое поколение</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/iphone/iphone_17/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="iphone17">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech" data-id="iphone17pro" data-name="iPhone 17 Pro">
+          <div class="card-image">
+            <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg" alt="iPhone 17 Pro" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPhone Pro</div>
+            <h3 class="card-title">iPhone 17 Pro 256GB</h3>
+            <p class="card-desc">Тёмно-синий, eSIM</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/iphone/iphone_17_pro/iphone_17_pro_256gb_temno-sinii_esim_%28net_fizicheskih_sim-kart%29/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="iphone17pro">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech" data-id="iphone18pro" data-name="iPhone 18 Pro">
+          <div class="card-image">
+            <img src="images/iphone-18-pro.jpg" alt="iPhone 18 Pro" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPhone Pro</div>
+            <h3 class="card-title">iPhone 18 Pro 256GB</h3>
+            <p class="card-desc">Чёрный, eSIM</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/iphone/iphone_18_pro/iphone_18_pro_256gb_serebristyi_esim_%28net_fizicheskih_sim-kart%29/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="iphone18pro">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech" data-id="ipad11" data-name="iPad 11 Розовый">
+          <div class="card-image">
+            <img src="images/ipad-pink.jpg" alt="iPad" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📲</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">iPad</div>
+            <h3 class="card-title">iPad 11 (2025) Розовый</h3>
+            <p class="card-desc">Wi-Fi, 128 ГБ</p>
+            <div class="card-actions">
+              <a href="https://mobinot.ru/catalog/apple/ipad/ipad_11_2025/ipad_11_2025_wi-fi_128gb_rozovyi_md4e4/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="ipad11">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="tech" data-id="rayban" data-name="Очки Ray-Ban Meta">
+          <div class="card-image">
+            <img src="images/rayban-meta.jpg" alt="Ray-Ban Meta" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🕶️</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Ray-Ban</div>
+            <h3 class="card-title">Очки Ray-Ban Meta</h3>
+            <p class="card-desc">Умные очки</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT9i3" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="rayban">Резерв</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ОДЕЖДА -->
+    <section class="category" data-category="clothes">
+      <div class="category-header">
+        <h2 class="category-title">Одежда</h2>
+        <span class="scroll-hint">свайп →</span>
+      </div>
+      <div class="row">
+        <article class="card" data-category="clothes" data-id="hollister-grey" data-name="Hollister свитер серый">
+          <div class="card-image">
+            <img src="images/hollister-grey.jpg" alt="Hollister grey" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🧥</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Hollister</div>
+            <h3 class="card-title">V-neck свитер</h3>
+            <p class="card-desc">Серый кашемировый</p>
+            <div class="card-actions">
+              <a href="https://dw4.co/t/A/HnXQByLmN" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="hollister-grey">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="hollister-pink" data-name="Hollister свитер розовый">
+          <div class="card-image">
+            <img src="images/hollister-pink.jpg" alt="Hollister pink" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🧥</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Hollister</div>
+            <h3 class="card-title">V-neck свитер</h3>
+            <p class="card-desc">Розовый кашемировый</p>
+            <div class="card-actions">
+              <a href="https://dw4.co/t/A/HnXQC9fYc" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="hollister-pink">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="ugg" data-name="UGG">
+          <div class="card-image">
+            <img src="images/ugg.jpg" alt="UGG" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🥾</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">UGG</div>
+            <h3 class="card-title">UGG Ultra Mini</h3>
+            <p class="card-desc">Чёрные</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BLKN4v" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="ugg">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="vs-set" data-name="Victoria’s Secret Bare Vanilla">
+          <div class="card-image">
+            <img src="images/vs-bare-vanilla.jpg" alt="VS Bare Vanilla" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🧴</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Victoria’s Secret</div>
+            <h3 class="card-title">Набор Bare Vanilla</h3>
+            <p class="card-desc">Шампунь, гель, кондиционер</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BLKRPf" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="vs-set">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="yoga" data-name="Коврик Kama">
+          <div class="card-image">
+            <img src="images/yoga-kama.jpg" alt="Yoga Kama" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🧘</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Kama</div>
+            <h3 class="card-title">Коврик для йоги</h3>
+            <p class="card-desc">С фазами луны</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcSuYX" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="yoga">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="skims" data-name="Брюки Skims">
+          <div class="card-image">
+            <img src="images/skims-pants.jpg" alt="Skims" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">👖</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Skims</div>
+            <h3 class="card-title">Кашемировые брюки</h3>
+            <p class="card-desc">Чёрные</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT696" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="skims">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="hollister-polo" data-name="Поло Hollister">
+          <div class="card-image">
+            <img src="images/hollister-polo.jpg" alt="Hollister polo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">👕</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Hollister</div>
+            <h3 class="card-title">Поло</h3>
+            <p class="card-desc">Тёмно-синее</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT8Uu" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="hollister-polo">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="ck-top" data-name="Кофта Calvin Klein">
+          <div class="card-image">
+            <img src="images/ck-top.jpg" alt="CK top" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">👚</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Calvin Klein</div>
+            <h3 class="card-title">Кофта</h3>
+            <p class="card-desc">Чёрная полупрозрачная</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTBDP" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="ck-top">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="hollister-shorts" data-name="Шорты Hollister">
+          <div class="card-image">
+            <img src="images/hollister-shorts.jpg" alt="Hollister shorts" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🩳</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Hollister</div>
+            <h3 class="card-title">Шорты</h3>
+            <p class="card-desc">Красная клетка</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTCGn" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="hollister-shorts">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="clothes" data-id="solange" data-name="Кашемировый джемпер Solange">
+          <div class="card-image">
+            <div class="emoji-fallback">🧶</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Kashemir Butik</div>
+            <h3 class="card-title">Кашемировый джемпер Solange</h3>
+            <p class="card-desc">Женский кашемировый свитер</p>
+            <div class="card-actions">
+              <a href="https://www.kashemirbutik.ru/kashemirovye-dzhempera-dlja-zhenshhin/solange" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="solange">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="clothes" data-id="nb990" data-name="Кроссовки New Balance 990v4">
+          <div class="card-image">
+            <img src="images/nb-990v4.jpg" alt="New Balance 990v4" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">👟</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">New Balance</div>
+            <h3 class="card-title">Кроссовки 990v4</h3>
+            <p class="card-desc">Серые</p>
+            <div class="card-actions">
+              <a href="https://www.sportmaster.ru/product/42019110299/?skuId=90011730299" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="nb990">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- КОСМОС -->
+    <section class="category" data-category="books">
+      <div class="category-header">
+        <h2 class="category-title">Космос</h2>
+        <span class="scroll-hint">свайп →</span>
+      </div>
+      <div class="row">
+        <article class="card" data-category="books" data-id="book1" data-name="Вселенная. Краткая история космоса">
+          <div class="card-image"><div class="emoji-fallback">🌌</div></div>
+          <div class="card-body">
+            <div class="card-tag">КоЛибри</div>
+            <h3 class="card-title">Вселенная. Краткая история космоса</h3>
+            <p class="card-desc">От солнечной системы до тёмной материи</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/213818630/detail.aspx?size=341473810" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="book1">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="books" data-id="book2" data-name="Астрофизика с космической скоростью">
+          <div class="card-image"><div class="emoji-fallback">🚀</div></div>
+          <div class="card-body">
+            <div class="card-tag">АСТ</div>
+            <h3 class="card-title">Астрофизика с космической скоростью</h3>
+            <p class="card-desc">Издательство АСТ</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/313366083/detail.aspx?size=473439475" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="book2">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="books" data-id="book3" data-name="Гайд по астрономии">
+          <div class="card-image"><div class="emoji-fallback">🔭</div></div>
+          <div class="card-body">
+            <div class="card-tag">КоЛибри</div>
+            <h3 class="card-title">Гайд по астрономии</h3>
+            <p class="card-desc">Путешествие к границам космоса</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/564334576/detail.aspx?size=774363935" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="book3">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="books" data-id="book4" data-name="Хокинг. Комплект">
+          <div class="card-image"><div class="emoji-fallback">📖</div></div>
+          <div class="card-body">
+            <div class="card-tag">АСТ</div>
+            <h3 class="card-title">Хокинг. Комплект</h3>
+            <p class="card-desc">Теория всего</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/686939554/detail.aspx?size=928834926" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="book4">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="books" data-id="book5" data-name="Космос без мифов">
+          <div class="card-image"><div class="emoji-fallback">🪐</div></div>
+          <div class="card-body">
+            <div class="card-tag">Эксмо</div>
+            <h3 class="card-title">Космос без мифов</h3>
+            <p class="card-desc">От НЛО до прогнозов</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/817580881/detail.aspx?size=1224387813" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="book5">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="books" data-id="nasa" data-name="NASA Archives">
+          <div class="card-image"><div class="emoji-fallback">🛰️</div></div>
+          <div class="card-body">
+            <div class="card-tag">NASA</div>
+            <h3 class="card-title">NASA Archives</h3>
+            <p class="card-desc">Архив NASA</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcSwvk" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="nasa">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="books" data-id="telescope" data-name="Телескоп Levenhuk New Skyline PLUS 114/900">
+          <div class="card-image">
+            <img src="images/telescope-levenhuk.jpg" alt="Телескоп Levenhuk" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">🔭</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Levenhuk</div>
+            <h3 class="card-title">Телескоп New Skyline PLUS 114/900 EQ1</h3>
+            <p class="card-desc">Рефлектор, 114 мм, для глубокого космоса</p>
+            <div class="card-actions">
+              <a href="https://www.levenhuk.ru/products/teleskop-levenhuk-new-skyline-plus-114-900-eq1/" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="telescope">Резерв</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- КРАСОТА -->
+    <section class="category" data-category="beauty">
+      <div class="category-header">
+        <h2 class="category-title">Красота</h2>
+        <span class="scroll-hint">свайп →</span>
+      </div>
+      <div class="row">
+        <article class="card" data-category="beauty" data-id="vt-pads" data-name="VT Cosmetics Пэды">
+          <div class="card-image">
+            <img src="https://international-cosmetic.com/cdn/shop/files/AZCareTonerPad.webp?width=600" alt="VT" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">✨</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">VT Cosmetics</div>
+            <h3 class="card-title">Пэды с азелаиновой кислотой</h3>
+            <p class="card-desc">60 шт</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/1402419770/detail.aspx?size=2084867081" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="vt-pads">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="beauty" data-id="campus" data-name="Тетрадки Campus">
+          <div class="card-image">
+            <img src="images/campus-notebooks.jpg" alt="Campus" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">📓</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Kokuyo</div>
+            <h3 class="card-title">Тетрадки Campus</h3>
+            <p class="card-desc">B5, набор из 3</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/1041060117/detail.aspx?size=1550419683" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="campus">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="beauty" data-id="payot" data-name="Тоник Payot">
+          <div class="card-image">
+            <img src="images/payot.jpg" alt="Payot" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="emoji-fallback" style="display:none">💧</div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Payot</div>
+            <h3 class="card-title">Тоник Source</h3>
+            <p class="card-desc">Увлажняющий</p>
+            <div class="card-actions">
+              <a href="https://www.wildberries.ru/catalog/198381799/detail.aspx?size=321435172" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="payot">Резерв</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ДРУГОЕ -->
+    <section class="category" data-category="other">
+      <div class="category-header">
+        <h2 class="category-title">Другое</h2>
+        <span class="scroll-hint">свайп →</span>
+      </div>
+      <div class="row">
+        <article class="card" data-category="other" data-id="starbucks" data-name="Термокружка Starbucks">
+          <div class="card-image"><div class="emoji-fallback">☕</div></div>
+          <div class="card-body">
+            <div class="card-tag">Starbucks</div>
+            <h3 class="card-title">Термокружка Starbucks</h3>
+            <p class="card-desc">Термокружка</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcSy6F" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="starbucks">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="buredo1" data-name="Buredo Blanche гель">
+          <div class="card-image"><div class="emoji-fallback">🚿</div></div>
+          <div class="card-body">
+            <div class="card-tag">Buredo Blanche</div>
+            <h3 class="card-title">Гель для душа</h3>
+            <p class="card-desc">Buredo Blanche</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT2X4" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="buredo1">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="chanel-allure" data-name="Chanel Allure">
+          <div class="card-image"><div class="emoji-fallback">🌸</div></div>
+          <div class="card-body">
+            <div class="card-tag">Chanel</div>
+            <h3 class="card-title">Chanel Allure</h3>
+            <p class="card-desc">Парфюм</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT2uJ" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="chanel-allure">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="chanel-case" data-name="Chanel несессер">
+          <div class="card-image"><div class="emoji-fallback">👜</div></div>
+          <div class="card-body">
+            <div class="card-tag">Chanel</div>
+            <h3 class="card-title">Несессер</h3>
+            <p class="card-desc">Chanel</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT3GD" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="chanel-case">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="vs-lotion" data-name="Лосьон Victoria’s Secret">
+          <div class="card-image"><div class="emoji-fallback">🧴</div></div>
+          <div class="card-body">
+            <div class="card-tag">Victoria’s Secret</div>
+            <h3 class="card-title">Парфюмированный лосьон</h3>
+            <p class="card-desc">Для тела</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT6oS" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="vs-lotion">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="vs-gift" data-name="Набор духов Victoria’s Secret">
+          <div class="card-image"><div class="emoji-fallback">🎁</div></div>
+          <div class="card-body">
+            <div class="card-tag">Victoria’s Secret</div>
+            <h3 class="card-title">Подарочный набор духов</h3>
+            <p class="card-desc">Victoria’s Secret</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcT7XY" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="vs-gift">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="buredo2" data-name="Buredo Blanche Body wash">
+          <div class="card-image"><div class="emoji-fallback">🚿</div></div>
+          <div class="card-body">
+            <div class="card-tag">Buredo Blanche</div>
+            <h3 class="card-title">Body wash</h3>
+            <p class="card-desc">Гель для душа</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTBtQ" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="buredo2">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="phlur" data-name="Phlur мист">
+          <div class="card-image"><div class="emoji-fallback">🌫️</div></div>
+          <div class="card-body">
+            <div class="card-tag">Phlur</div>
+            <h3 class="card-title">Мист для тела</h3>
+            <p class="card-desc">Парфюмированный</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTD3c" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="phlur">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="owala" data-name="Термокружка Owala">
+          <div class="card-image"><div class="emoji-fallback">🥤</div></div>
+          <div class="card-body">
+            <div class="card-tag">Owala</div>
+            <h3 class="card-title">Термокружка Owala</h3>
+            <p class="card-desc">Термокружка</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTDRs" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="owala">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="zhangguang" data-name="Zhangguang 101">
+          <div class="card-image"><div class="emoji-fallback">💊</div></div>
+          <div class="card-body">
+            <div class="card-tag">Zhangguang</div>
+            <h3 class="card-title">101 B Fabao tonic</h3>
+            <p class="card-desc">Тоник</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTDmk" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="zhangguang">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="margiela" data-name="Maison Margiela Dancing in the Moon">
+          <div class="card-image"><div class="emoji-fallback">🌙</div></div>
+          <div class="card-body">
+            <div class="card-tag">Maison Margiela</div>
+            <h3 class="card-title">Dancing in the Moon</h3>
+            <p class="card-desc">Парфюм</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTEzH" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="margiela">Резерв</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="other" data-id="swarovski" data-name="Swarovski браслет">
+          <div class="card-image"><div class="emoji-fallback">💎</div></div>
+          <div class="card-body">
+            <div class="card-tag">Swarovski</div>
+            <h3 class="card-title">Теннисный браслет</h3>
+            <p class="card-desc">Swarovski</p>
+            <div class="card-actions">
+              <a href="https://market.yandex.ru/cc/BcTFKV" target="_blank" rel="noopener" class="btn">Смотреть</a>
+              <button class="btn btn-reserve" data-id="swarovski">Резерв</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ПОЖЕЛАНИЯ -->
+    <section class="category" data-category="wishes">
+      <div class="category-header">
+        <h2 class="category-title">Также принимаются</h2>
+      </div>
+      <div class="wish-note">
+        <h3>Не только вещи</h3>
+        <p>Если не знаешь, что выбрать из списка — можно просто порадовать меня вот так:</p>
+        <div class="wish-icons">
+          <div class="wish-icon">💸 Деньги</div>
+          <div class="wish-icon">🎁 Сертификаты</div>
+          <div class="wish-icon">💌 Тёплые слова</div>
+        </div>
+        <p style="margin-top: 18px;">Любой подарок из сердца будет самым лучшим</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>с любовью · резервы сохраняются в браузере</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'wishlist-reserved-v2';
+    function getReserved() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+    function saveReserved(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateStats();
+    }
+    function toggleReserve(id) {
+      let reserved = getReserved();
+      if (reserved.includes(id)) reserved = reserved.filter(x => x !== id);
+      else reserved.push(id);
+      saveReserved(reserved);
+      applyReservedState();
+    }
+    function applyReservedState() {
+      const reserved = getReserved();
+      document.querySelectorAll('.card').forEach(card => {
+        const id = card.dataset.id;
+        const btn = card.querySelector('.btn-reserve');
+        if (reserved.includes(id)) {
+          card.classList.add('reserved');
+          if (btn) { btn.classList.add('active'); btn.textContent = 'Зарезервировано'; }
+        } else {
+          card.classList.remove('reserved');
+          if (btn) { btn.classList.remove('active'); btn.textContent = 'Резерв'; }
+        }
+      });
+    }
+    function updateStats() {
+      document.getElementById('total-count').textContent = document.querySelectorAll('.card').length;
+      document.getElementById('reserved-count').textContent = getReserved().length;
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.category').forEach(cat => {
+          if (filter === 'all' || cat.dataset.category === filter) cat.classList.remove('hidden');
+          else cat.classList.add('hidden');
+        });
+      });
+    });
+    document.getElementById('search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.card').forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+        if (!q || name.includes(q) || title.includes(q)) card.classList.remove('hidden');
+        else card.classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('.btn-reserve').forEach(btn => {
+      btn.addEventListener('click', () => toggleReserve(btn.dataset.id));
+    });
+    applyReservedState();
+    updateStats();
+  </script>
+</body>
+</html>
